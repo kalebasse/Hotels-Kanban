@@ -1,0 +1,3019 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Répertoire Hôtels Bénin (66 hôtels, 7 villes) — Kanban Prospection | Welcome to Bénin</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-elev: #111620;
+      --surface: #131822;
+      --surface-hover: #181f2c;
+      --border: rgba(237, 232, 223, 0.1);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #ede8df;
+      --text-muted: #9aa3b2;
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --sky: #60a5fa;
+      --sky-soft: rgba(96, 165, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 22px 20px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 5px 0 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* KPI row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .progress-ref { background: var(--emerald); transition: width 0.25s ease; }
+    .progress-contacted { background: var(--amber); transition: width 0.25s ease; }
+
+    /* City Filter Pills */
+    .city-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .city-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.15s;
+    }
+    .city-pill:hover {
+      border-color: var(--border-gold);
+      color: var(--text);
+    }
+    .city-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111;
+    }
+    .city-pill .cnt {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .city-pill.active .cnt {
+      background: rgba(17, 17, 17, 0.18);
+      color: #111;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .view-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .view-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .view-tab.active {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      min-width: 200px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box:focus, .select-filter:focus, .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+    }
+    .select-filter {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-pill input { accent-color: var(--gold); cursor: pointer; }
+
+    .actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-left: auto;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: rgba(237, 232, 223, 0.25); }
+    .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111;
+    }
+    .btn-primary:hover { background: #e3bf4a; border-color: #e3bf4a; }
+    .btn-danger { color: var(--rose); border-color: rgba(251, 113, 133, 0.35); }
+    .btn-danger:hover { background: var(--rose-soft); }
+
+    /* Kanban Board */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .kanban-board { grid-template-columns: 1fr; }
+    }
+    .kanban-col {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .kanban-col.drag-over {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.05);
+    }
+    .col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .col-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .col-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot-a_contacter { background: var(--sky); }
+    .dot-contacte { background: var(--amber); }
+    .dot-reference { background: var(--emerald); }
+    .col-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Visual Grid View */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    /* Hotel Card */
+    .hotel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s, border-color 0.15s, opacity 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .hotel-card:hover { border-color: var(--border-gold); }
+    .hotel-card.dragging { opacity: 0.45; transform: scale(0.98); }
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0d1119;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .hotel-card:hover .card-media img { transform: scale(1.03); }
+    .media-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,14,20,0.45) 0%, transparent 45%, rgba(11,14,20,0.62) 100%);
+      pointer-events: none;
+    }
+    .badge-tl, .badge-tr {
+      position: absolute;
+      top: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .badge-tl {
+      left: 9px;
+      background: rgba(11, 14, 20, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold);
+    }
+    .badge-tr {
+      right: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .badge-wtb {
+      background: rgba(16, 185, 129, 0.88);
+      color: #062116;
+    }
+    .badge-photo-missing {
+      background: rgba(251, 191, 36, 0.88);
+      color: #201502;
+      cursor: pointer;
+    }
+    .badge-city-bl {
+      position: absolute;
+      bottom: 9px;
+      left: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(11, 14, 20, 0.84);
+      border: 1px solid rgba(237, 232, 223, 0.22);
+      color: #f4efe6;
+      backdrop-filter: blur(6px);
+    }
+    .badge-status-br {
+      position: absolute;
+      bottom: 9px;
+      right: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(11, 14, 20, 0.84);
+      border: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 12px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    .card-title:hover { color: var(--gold); }
+    .meta-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .city-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+    }
+    .segment-pill {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #d6dde8;
+      border: 1px solid var(--border);
+    }
+    .address-line {
+      font-size: 12px;
+      color: #b7c0ce;
+    }
+    .contact-line {
+      font-size: 12px;
+      color: var(--text);
+      opacity: 0.92;
+      word-break: break-word;
+    }
+    .note-snippet {
+      font-size: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border-left: 2px solid var(--gold);
+      padding: 5px 8px;
+      border-radius: 4px;
+      color: #eae3d2;
+    }
+    .contacted-badge {
+      font-size: 11px;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .pill-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pill-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .pill-wa {
+      background: rgba(37, 211, 102, 0.12);
+      border-color: rgba(37, 211, 102, 0.35);
+      color: #6ee7b7;
+    }
+    .pill-wa:hover {
+      background: rgba(37, 211, 102, 0.22);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+    .pill-wtb {
+      background: var(--emerald-soft);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .move-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .mini-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .status-select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 11.5px;
+      max-width: 112px;
+    }
+
+    .empty-col {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(740px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+    }
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .photo-editor {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .photo-preview {
+      width: 176px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b0e14;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 620px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .field input, .field select, .field textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .modal-actions {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #182130;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: 0.2s;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="brand-eyebrow">Welcome to Bénin · Prospection Nationale Hôtellerie</div>
+        <h1>Répertoire imagé & Kanban — Hôtels du Bénin</h1>
+        <p class="subtitle">Cotonou, Ouidah, Porto-Novo, Abomey, Dassa-Zoumè, Natitingou & Grand-Popo · Sauvegarde automatique locale.</p>
+      </div>
+      <div class="actions-group">
+        <button class="btn btn-primary" id="btnAdd">+ Ajouter un hôtel</button>
+        <button class="btn" id="btnExportJson">Exporter JSON</button>
+        <button class="btn" id="btnImportJson" title="Importer un export JSON (compatible avec les anciens exports)">Importer JSON</button>
+        <button class="btn" id="btnExportCsv">Exporter CSV</button>
+        <button class="btn btn-danger" id="btnReset">Réinitialiser</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="progress-wrap">
+      <div class="progress-head">
+        <span>Progression du référencement</span>
+        <span id="progressSummary"></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-ref" id="barRef" style="width:0%"></div>
+        <div class="progress-contacted" id="barContacted" style="width:0%"></div>
+      </div>
+    </section>
+
+    <nav class="city-bar" id="cityBar" aria-label="Filtrer par ville"></nav>
+
+    <section class="toolbar">
+      <div class="view-tabs" role="tablist">
+        <button class="view-tab active" data-view="kanban">Kanban (3 colonnes)</button>
+        <button class="view-tab" data-view="grid">Répertoire imagé (Grille)</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="Rechercher un hôtel, ville, quartier, téléphone, note..." />
+      <select id="segmentFilter" class="select-filter">
+        <option value="">Tous les segments</option>
+      </select>
+      <select id="quartierFilter" class="select-filter hidden">
+        <option value="">Tous les quartiers</option>
+      </select>
+      <label class="toggle-pill">
+        <input type="checkbox" id="missingPhotoOnly" />
+        <span>Photos à compléter uniquement</span>
+      </label>
+    </section>
+
+    <main id="boardContainer" class="kanban-board"></main>
+    <main id="gridContainer" class="visual-grid hidden"></main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="modalTitle">Fiche hôtel</h2>
+        <button class="close-btn" id="modalClose" title="Fermer">&times;</button>
+      </div>
+      <form id="hotelForm">
+        <input type="hidden" id="fId" />
+        <div class="photo-editor">
+          <img id="fPhotoPreview" class="photo-preview" src="" alt="Aperçu photo hôtel" />
+          <div style="display:flex; flex-direction:column; gap:8px; flex:1; min-width:200px;">
+            <div style="font-size:12.5px; color:var(--text-muted);" id="fPhotoStatusLabel"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <label class="btn" style="cursor:pointer;">
+                Choisir / remplacer la photo
+                <input type="file" id="fPhotoInput" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" class="btn hidden" id="fPhotoClearCustom">Revenir à l'image par défaut</button>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted);">L'image choisie est redimensionnée automatiquement (max 800px) et sauvegardée dans votre navigateur.</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">Nom de l'établissement *</label>
+            <input id="fName" required />
+          </div>
+          <div class="field">
+            <label for="fCity">Ville *</label>
+            <select id="fCity" required>
+              <option value="Cotonou">Cotonou</option>
+              <option value="Ouidah">Ouidah</option>
+              <option value="Porto-Novo">Porto-Novo</option>
+              <option value="Abomey">Abomey</option>
+              <option value="Dassa-Zoumè">Dassa-Zoumè</option>
+              <option value="Natitingou">Natitingou</option>
+              <option value="Grand-Popo">Grand-Popo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fStatus">Statut Kanban</label>
+            <select id="fStatus">
+              <option value="a_contacter">À contacter</option>
+              <option value="contacte">Contacté</option>
+              <option value="reference">Référencé</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fRatingLabel">Catégorie / Étoiles</label>
+            <input id="fRatingLabel" placeholder="ex: 4★, Boutique, Lodge..." />
+          </div>
+          <div class="field">
+            <label for="fSegment">Segment</label>
+            <select id="fSegment">
+              <option value="Luxe / Chaînes">Luxe / Chaînes</option>
+              <option value="Boutique / Indépendant">Boutique / Indépendant</option>
+              <option value="Bord de mer">Bord de mer</option>
+              <option value="Confort / Affaires">Confort / Affaires</option>
+              <option value="Écolodge / Nature">Écolodge / Nature</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fQuartier">Quartier</label>
+            <input id="fQuartier" placeholder="ex: Haie Vive, Fidjrossè, Tovè..." />
+          </div>
+          <div class="field full">
+            <label for="fAddress">Adresse complète</label>
+            <input id="fAddress" />
+          </div>
+          <div class="field">
+            <label for="fPhone">Téléphone</label>
+            <input id="fPhone" placeholder="+229 ..." />
+          </div>
+          <div class="field">
+            <label for="fWhatsapp">WhatsApp</label>
+            <input id="fWhatsapp" placeholder="+229..." />
+          </div>
+          <div class="field">
+            <label for="fEmail">E-mail</label>
+            <input id="fEmail" type="email" />
+          </div>
+          <div class="field">
+            <label for="fWebsite">Site web officiel</label>
+            <input id="fWebsite" type="url" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label for="fContactPerson">Interlocuteur (Gérant / Réception / Marketing)</label>
+            <input id="fContactPerson" />
+          </div>
+          <div class="field">
+            <label for="fContactedAt">Date de contact</label>
+            <input id="fContactedAt" type="date" />
+          </div>
+          <div class="field full">
+            <label for="fWtbUrl">URL Fiche Welcome to Bénin (si référencé)</label>
+            <input id="fWtbUrl" type="url" placeholder="https://welcometobenin.com/fr/preparer-mon-sejour/hebergements/..." />
+          </div>
+          <div class="field full">
+            <label for="fNotes">Notes de prospection</label>
+            <textarea id="fNotes" placeholder="Ex: Appelé le matin, demande à être recontacté par WhatsApp..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger hidden" id="btnDeleteHotel">Supprimer cet hôtel</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn" id="btnCancelModal">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "wtb_prospection_hotels_benin_all_v1";
+    const CITIES_ORDER = ["Cotonou", "Ouidah", "Porto-Novo", "Abomey", "Dassa-Zoumè", "Natitingou", "Grand-Popo"];
+    const FALLBACK_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23131822'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23d4af37' font-family='Georgia,serif' font-size='26'%3EPhoto %C3%A0 ajouter%3C/text%3E%3C/svg%3E";
+
+    const INITIAL_HOTELS = [
+  {
+    "id": "hotel-amazon-wis-art",
+    "slug": "hotel-amazon-wis-art",
+    "name": "Hôtel Amazone Wis'Art",
+    "city": "Cotonou",
+    "quartier": "Akpakpa / Corniche",
+    "ratingLabel": "Boutique",
+    "segment": "Boutique / Indépendant",
+    "address": "Corniche, quartier Jak, Cotonou",
+    "phone": "+229 01 41 24 38 38",
+    "whatsapp": "+2290141243838",
+    "email": "wisamazone@gmail.com",
+    "website": "",
+    "wtbUrl": "https://welcometobenin.com/fr/preparer-mon-sejour/hebergements/hotel-amazon-wis-art",
+    "status": "reference",
+    "image": "./images/hotel-amazon-wis-art.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "le-palacio-boutique-hotel",
+    "slug": "le-palacio-boutique-hotel",
+    "name": "Le Palacio Boutique Hotel",
+    "city": "Cotonou",
+    "quartier": "Zone Aéroport / Cadjèhoun",
+    "ratingLabel": "Boutique",
+    "segment": "Boutique / Indépendant",
+    "address": "Zone Aéroport, Cotonou",
+    "phone": "+229 01 62 34 52 10",
+    "whatsapp": "+2290162345210",
+    "email": "pierre@lepalacio.com",
+    "website": "",
+    "wtbUrl": "https://welcometobenin.com/fr/preparer-mon-sejour/hebergements/le-palacio-boutique-hotel",
+    "status": "reference",
+    "image": "./images/le-palacio-boutique-hotel.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "sofitel-cotonou-marina",
+    "slug": "sofitel-cotonou-marina",
+    "name": "Sofitel Cotonou Marina Hotel & Spa",
+    "city": "Cotonou",
+    "quartier": "Marina / Cadjèhoun",
+    "ratingLabel": "5★",
+    "segment": "Luxe / Chaînes",
+    "address": "Boulevard de la Marina, Cotonou",
+    "phone": "+229 01 20 90 04 61",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://all.accor.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/sofitel-cotonou-marina.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "novotel-cotonou-orisha",
+    "slug": "novotel-cotonou-orisha",
+    "name": "Novotel Cotonou Orisha",
+    "city": "Cotonou",
+    "quartier": "Marina / Cadjèhoun",
+    "ratingLabel": "4★",
+    "segment": "Luxe / Chaînes",
+    "address": "Boulevard de la Marina, Cotonou",
+    "phone": "+229 21 30 56 62",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://all.accor.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/novotel-cotonou-orisha.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "azalai-hotel-cotonou",
+    "slug": "azalai-hotel-cotonou",
+    "name": "Azalaï Hôtel Cotonou",
+    "city": "Cotonou",
+    "quartier": "Marina / Ganhi",
+    "ratingLabel": "4★",
+    "segment": "Luxe / Chaînes",
+    "address": "Boulevard de la Marina / Xwlacodji, Cotonou",
+    "phone": "+229 21 31 72 00",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://azalaihotels.com/hotel/azalai-hotel-cotonou/",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/azalai-hotel-cotonou.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "golden-tulip-le-diplomate",
+    "slug": "golden-tulip-le-diplomate",
+    "name": "Golden Tulip Le Diplomate Cotonou",
+    "city": "Cotonou",
+    "quartier": "Haie Vive / Marina",
+    "ratingLabel": "4★",
+    "segment": "Luxe / Chaînes",
+    "address": "90 Rue 12, Boulevard de la Marina / Haie Vive, Cotonou",
+    "phone": "+229 21 30 02 00",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://diplomate-cotonou.goldentulip.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/golden-tulip-le-diplomate.webp",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "benin-royal-hotel",
+    "slug": "benin-royal-hotel",
+    "name": "Bénin Royal Hôtel",
+    "city": "Cotonou",
+    "quartier": "Cadjèhoun / Maro-Militaire",
+    "ratingLabel": "4★",
+    "segment": "Luxe / Chaînes",
+    "address": "Lot 398, Maro-Militaire, Cotonou",
+    "phone": "+229 01 65 89 89 89",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.beninroyalhotel.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/benin-royal-hotel.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "nobila-airport-hotel",
+    "slug": "nobila-airport-hotel",
+    "name": "Nobila Airport Hotel",
+    "city": "Cotonou",
+    "quartier": "Zone Aéroport / Cadjèhoun",
+    "ratingLabel": "4★",
+    "segment": "Luxe / Chaînes",
+    "address": "Cadjèhoun, proche Aéroport, Cotonou",
+    "phone": "+229 21 30 42 52",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.nobilaairporthotel.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/nobila-airport-hotel.png",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "ibis-cotonou",
+    "slug": "ibis-cotonou",
+    "name": "Ibis Cotonou",
+    "city": "Cotonou",
+    "quartier": "Marina / Cadjèhoun",
+    "ratingLabel": "3★",
+    "segment": "Luxe / Chaînes",
+    "address": "Boulevard de la Marina, Cotonou",
+    "phone": "+229 21 30 56 77",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://all.accor.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/ibis-cotonou.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-maison-rouge-cotonou",
+    "slug": "hotel-maison-rouge-cotonou",
+    "name": "Hôtel Maison Rouge Cotonou",
+    "city": "Cotonou",
+    "quartier": "Marina / Cadjèhoun",
+    "ratingLabel": "4★ Boutique",
+    "segment": "Boutique / Indépendant",
+    "address": "Boulevard de la Marina, Cotonou",
+    "phone": "+229 65 12 69 89",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://hotel-benin-maison-rouge-cotonou.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-maison-rouge-cotonou.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "cactus-hotel",
+    "slug": "cactus-hotel",
+    "name": "Cactus Hôtel",
+    "city": "Cotonou",
+    "quartier": "Haie Vive",
+    "ratingLabel": "Boutique",
+    "segment": "Boutique / Indépendant",
+    "address": "Quartier Haie Vive, Cotonou",
+    "phone": "+229 01 52 60 07 07",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.lecactushotel.bj",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/cactus-hotel.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "the-livingstone-hotel",
+    "slug": "the-livingstone-hotel",
+    "name": "The Livingstone Hotel (Villa Livingstone)",
+    "city": "Cotonou",
+    "quartier": "Haie Vive",
+    "ratingLabel": "Boutique",
+    "segment": "Boutique / Indépendant",
+    "address": "Lot 17, Quartier Haie Vive, Cotonou",
+    "phone": "+229 01 61 00 70 70",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.the-livingstone.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/the-livingstone-hotel.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "villa-ekabo",
+    "slug": "villa-ekabo",
+    "name": "Villa Ekabo",
+    "city": "Cotonou",
+    "quartier": "Patte d'Oie / Cadjèhoun",
+    "ratingLabel": "Boutique",
+    "segment": "Boutique / Indépendant",
+    "address": "Rue 391, Quartier Patte d'Oie, Cotonou",
+    "phone": "+229 01 51 78 10 78",
+    "whatsapp": "+33659556342",
+    "email": "",
+    "website": "https://www.villa-ekabo.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/villa-ekabo.png",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-les-orchidees",
+    "slug": "hotel-les-orchidees",
+    "name": "Hôtel Les Orchidées",
+    "city": "Cotonou",
+    "quartier": "Marina / Cadjèhoun",
+    "ratingLabel": "Indépendant",
+    "segment": "Boutique / Indépendant",
+    "address": "Boulevard de la Marina (derrière le Palais des Congrès), Cotonou",
+    "phone": "+229 01 61 41 20 20",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.hotellesorchidees.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-les-orchidees.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-du-lac",
+    "slug": "hotel-du-lac",
+    "name": "Hôtel du Lac",
+    "city": "Cotonou",
+    "quartier": "Akpakpa / Lac Nokoué",
+    "ratingLabel": "Indépendant",
+    "segment": "Boutique / Indépendant",
+    "address": "Bord du lac Nokoué, Cotonou",
+    "phone": "+229 01 21 33 19 19",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://hoteldulac-benin.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-du-lac.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-la-casa-cielo",
+    "slug": "hotel-la-casa-cielo",
+    "name": "Hôtel La Casa Cielo",
+    "city": "Cotonou",
+    "quartier": "Fidjrossè",
+    "ratingLabel": "Boutique",
+    "segment": "Bord de mer",
+    "address": "Fidjrossè Plage, Fin pavé, Rue de l'église Morija, Cotonou",
+    "phone": "+229 67 86 72 72",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.casacielohotel.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-la-casa-cielo.png",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "residence-maryhouse",
+    "slug": "residence-maryhouse",
+    "name": "Résidence MaryHouse",
+    "city": "Cotonou",
+    "quartier": "Fidjrossè",
+    "ratingLabel": "Boutique / Résidence",
+    "segment": "Boutique / Indépendant",
+    "address": "Quartier Aïbatin I, près de la plage de Fidjrossè, Cotonou",
+    "phone": "+229 01 57 57 57 44",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.maryhouse.bj",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/residence-maryhouse.png",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-haie-vive",
+    "slug": "hotel-haie-vive",
+    "name": "Hôtel Haie Vive",
+    "city": "Cotonou",
+    "quartier": "Haie Vive",
+    "ratingLabel": "Boutique / Charme",
+    "segment": "Boutique / Indépendant",
+    "address": "Quartier Haie Vive, Cotonou",
+    "phone": "+229 90 00 00 50",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.hotelhaievive.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-haie-vive.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-le-hublot",
+    "slug": "hotel-le-hublot",
+    "name": "Hôtel Le Hublot",
+    "city": "Cotonou",
+    "quartier": "Fidjrossè / Route des Pêches",
+    "ratingLabel": "Bord de mer",
+    "segment": "Bord de mer",
+    "address": "Route des Pêches, Plage de Fidjrossè, Cotonou",
+    "phone": "+229 64 14 14 91",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-le-hublot.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "benin-horizon-hotel",
+    "slug": "benin-horizon-hotel",
+    "name": "Bénin Horizon Hôtel",
+    "city": "Cotonou",
+    "quartier": "Cadjèhoun / Haie Vive",
+    "ratingLabel": "3★",
+    "segment": "Confort / Affaires",
+    "address": "Cadjèhoun / Agonga - Haie Vive, Cotonou",
+    "phone": "+229 01 95 49 15 99",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://beninhorizonhotel.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/benin-horizon-hotel.webp",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "sun-beach-hotel",
+    "slug": "sun-beach-hotel",
+    "name": "Sun Beach Hôtel",
+    "city": "Cotonou",
+    "quartier": "Fidjrossè",
+    "ratingLabel": "Bord de mer",
+    "segment": "Bord de mer",
+    "address": "Fidjrossè Calvaire, Cotonou",
+    "phone": "+229 21 30 26 90",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://sunbeach-hotel-benin.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/sun-beach-hotel.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "benin-atlantic-beach-hotel",
+    "slug": "benin-atlantic-beach-hotel",
+    "name": "Bénin Atlantic Beach Hôtel",
+    "city": "Cotonou",
+    "quartier": "Fidjrossè / Route des Pêches",
+    "ratingLabel": "Bord de mer",
+    "segment": "Bord de mer",
+    "address": "Route des Pêches, Cotonou",
+    "phone": "+229 96 77 55 10",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.beninatlanticbeachotel.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/benin-atlantic-beach-hotel.png",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-eldorado-beach",
+    "slug": "hotel-eldorado-beach",
+    "name": "Hôtel Eldorado Beach",
+    "city": "Cotonou",
+    "quartier": "Fidjrossè / Route des Pêches",
+    "ratingLabel": "Bord de mer",
+    "segment": "Bord de mer",
+    "address": "Fidjrossè Plage / Route des Pêches, Cotonou",
+    "phone": "+229 01 97 42 23 02",
+    "whatsapp": "",
+    "email": "",
+    "website": "http://www.hoteleldoradobenin.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-eldorado-beach.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-du-port",
+    "slug": "hotel-du-port",
+    "name": "Hôtel du Port",
+    "city": "Cotonou",
+    "quartier": "Ganhi / Marina",
+    "ratingLabel": "Affaires",
+    "segment": "Confort / Affaires",
+    "address": "Boulevard de la Marina / Zone portuaire, Cotonou",
+    "phone": "+229 21 31 44 43",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.hotelduportcotonou.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-du-port.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-acropole",
+    "slug": "hotel-acropole",
+    "name": "Hôtel Acropole",
+    "city": "Cotonou",
+    "quartier": "Ganhi / Centre",
+    "ratingLabel": "3★",
+    "segment": "Confort / Affaires",
+    "address": "Guinkomey, derrière la SBEE de Ganhi, Cotonou",
+    "phone": "+229 01 67 14 85 81",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://acropolecotonou.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-acropole.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "paradisia-hotel",
+    "slug": "paradisia-hotel",
+    "name": "Paradisia Hôtel",
+    "city": "Cotonou",
+    "quartier": "Route de Lomé / Ouest",
+    "ratingLabel": "3★",
+    "segment": "Confort / Affaires",
+    "address": "RNIE 1, Route de Lomé, Cotonou",
+    "phone": "+229 94 46 28 28",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.paradisiahotel.bj",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/paradisia-hotel.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-chant-doiseau",
+    "slug": "hotel-chant-doiseau",
+    "name": "Hôtel Chant d'Oiseau",
+    "city": "Cotonou",
+    "quartier": "Cadjèhoun / Centre",
+    "ratingLabel": "Confort",
+    "segment": "Confort / Affaires",
+    "address": "Boulevard de France, Cotonou",
+    "phone": "+229 21 30 29 30",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://chantdoiseau.net",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-chant-doiseau.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-riviera",
+    "slug": "hotel-riviera",
+    "name": "Hôtel Riviera",
+    "city": "Cotonou",
+    "quartier": "Ganhi / Centre",
+    "ratingLabel": "3★",
+    "segment": "Confort / Affaires",
+    "address": "Carré 57, Rue Dako Donou, Tokpa Hoho, Cotonou",
+    "phone": "+229 21 31 26 20",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://rivierahotelbenin.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-riviera.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-casa-cornelia",
+    "slug": "hotel-casa-cornelia",
+    "name": "Hôtel Casa Cornelia",
+    "city": "Cotonou",
+    "quartier": "Akpakpa / PK 10",
+    "ratingLabel": "Bord de mer",
+    "segment": "Bord de mer",
+    "address": "La Marina PK 10, Route de Porto-Novo, Cotonou",
+    "phone": "+229 97 13 09 69",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.hotel-casacornelia.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-casa-cornelia.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-bel-azur",
+    "slug": "hotel-bel-azur",
+    "name": "Hôtel Bel Azur",
+    "city": "Cotonou",
+    "quartier": "Centre / Cotonou",
+    "ratingLabel": "3★",
+    "segment": "Confort / Affaires",
+    "address": "Rue 222, Cotonou",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.hotelbelazurbenin.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-bel-azur.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "casa-del-papa-ouidah",
+    "slug": "casa-del-papa-ouidah",
+    "name": "Casa del Papa Resort & Spa",
+    "city": "Ouidah",
+    "quartier": "",
+    "ratingLabel": "4★ Resort",
+    "segment": "Bord de mer",
+    "address": "Azizacoué Plage (7 km Porte du Non-Retour), Ouidah",
+    "phone": "+229 01 95 95 39 04",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.casadelpapa.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/casa-del-papa-ouidah.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-djegba-ouidah",
+    "slug": "hotel-djegba-ouidah",
+    "name": "Hôtel Djêgba",
+    "city": "Ouidah",
+    "quartier": "",
+    "ratingLabel": "Bord de mer",
+    "segment": "Bord de mer",
+    "address": "Djègbadji, à 100 m de la Porte du Non-Retour, Ouidah",
+    "phone": "+229 94 47 88 47",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://hoteldjegba.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-djegba-ouidah.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "le-jardin-secret-ouidah",
+    "slug": "le-jardin-secret-ouidah",
+    "name": "Le Jardin Secret",
+    "city": "Ouidah",
+    "quartier": "",
+    "ratingLabel": "Maison d'hôtes",
+    "segment": "Boutique / Indépendant",
+    "address": "Quartier Tovè, Ouidah",
+    "phone": "+229 01 96 66 90 14",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.lejardinsecretouidah.net",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/le-jardin-secret-ouidah.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "le-jardin-bresilien-diaspora",
+    "slug": "le-jardin-bresilien-diaspora",
+    "name": "Le Jardin Brésilien (Hôtel de la Diaspora)",
+    "city": "Ouidah",
+    "quartier": "",
+    "ratingLabel": "Bord de mer",
+    "segment": "Bord de mer",
+    "address": "Ouidah Plage – Porte du Non-Retour / Zoungbodji, Ouidah",
+    "phone": "+229 21 10 12 26",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/le-jardin-bresilien-diaspora.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "natural-luxury-lodge-ouidah",
+    "slug": "natural-luxury-lodge-ouidah",
+    "name": "Natural Luxury Lodge",
+    "city": "Ouidah",
+    "quartier": "",
+    "ratingLabel": "Lodge",
+    "segment": "Écolodge / Nature",
+    "address": "Quartier Gandoney / Aido Plage, Route des Pêches, Ouidah",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/natural-luxury-lodge-ouidah.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-dk-ouidah",
+    "slug": "hotel-dk-ouidah",
+    "name": "Hôtel DK (Hôtel D.K.)",
+    "city": "Ouidah",
+    "quartier": "",
+    "ratingLabel": "3★",
+    "segment": "Confort / Affaires",
+    "address": "Quartier Tovè, près de la Forêt Sacrée de Kpassè, Ouidah",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-dk-ouidah.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "freedom-palace-hotel",
+    "slug": "freedom-palace-hotel",
+    "name": "Freedom Palace Hôtel",
+    "city": "Porto-Novo",
+    "quartier": "",
+    "ratingLabel": "3★",
+    "segment": "Confort / Affaires",
+    "address": "Quartier Avakpa (Boulevard extérieur), Porto-Novo",
+    "phone": "+229 97 39 71 21",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://fph.olasoft.net/",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/freedom-palace-hotel.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "art-residence-porto-novo",
+    "slug": "art-residence-porto-novo",
+    "name": "Art Residence",
+    "city": "Porto-Novo",
+    "quartier": "",
+    "ratingLabel": "Boutique / Luxe",
+    "segment": "Boutique / Indépendant",
+    "address": "Rue 40 Avakpa Kpodji, Porto-Novo",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://artresidence.bj",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/art-residence-porto-novo.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-residence-santa-claudia",
+    "slug": "hotel-residence-santa-claudia",
+    "name": "Hôtel Résidence Santa Claudia",
+    "city": "Porto-Novo",
+    "quartier": "",
+    "ratingLabel": "Résidence",
+    "segment": "Boutique / Indépendant",
+    "address": "Lot 324-M Houinvié, Porto-Novo",
+    "phone": "+229 99 07 79 79",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://hrsantaclaudia.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-residence-santa-claudia.webp",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "centre-songhai-porto-novo",
+    "slug": "centre-songhai-porto-novo",
+    "name": "Centre Songhaï (Hébergement)",
+    "city": "Porto-Novo",
+    "quartier": "",
+    "ratingLabel": "Éco / Centre",
+    "segment": "Écolodge / Nature",
+    "address": "Route de Ouando, Porto-Novo",
+    "phone": "+229 01 60 93 33 34",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.songhai.org",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/centre-songhai-porto-novo.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-dona-porto-novo",
+    "slug": "hotel-dona-porto-novo",
+    "name": "Hôtel Dona",
+    "city": "Porto-Novo",
+    "quartier": "",
+    "ratingLabel": "Confort",
+    "segment": "Confort / Affaires",
+    "address": "Boulevard Extérieur, Quartier Catchi (Rue 40 Ouinmè Château), Porto-Novo",
+    "phone": "+229 20 22 30 52",
+    "whatsapp": "",
+    "email": "reception@mb-groupe.com",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-dona-porto-novo.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-ayelawadje-porto-novo",
+    "slug": "hotel-ayelawadje-porto-novo",
+    "name": "Hôtel Ayélawadjè",
+    "city": "Porto-Novo",
+    "quartier": "",
+    "ratingLabel": "Confort",
+    "segment": "Confort / Affaires",
+    "address": "Boulevard Tokpota, Porto-Novo",
+    "phone": "+229 67 84 41 10",
+    "whatsapp": "",
+    "email": "",
+    "website": "http://hotel-ayelawadje.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-ayelawadje-porto-novo.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-beaurivage-porto-novo",
+    "slug": "hotel-beaurivage-porto-novo",
+    "name": "Hôtel Beaurivage",
+    "city": "Porto-Novo",
+    "quartier": "",
+    "ratingLabel": "Indépendant",
+    "segment": "Boutique / Indépendant",
+    "address": "Boulevard circulaire, près du CEG Djassin, Porto-Novo",
+    "phone": "+229 20 21 23 99",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-beaurivage-porto-novo.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "auberge-dabomey",
+    "slug": "auberge-dabomey",
+    "name": "L'Auberge d'Abomey",
+    "city": "Abomey",
+    "quartier": "",
+    "ratingLabel": "Charme / Historique",
+    "segment": "Boutique / Indépendant",
+    "address": "Face à la Préfecture, Quartier Dètohou, Abomey",
+    "phone": "+229 97 89 87 25",
+    "whatsapp": "",
+    "email": "aubergeabomey@yahoo.fr",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/auberge-dabomey.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "sun-city-hotel-abomey",
+    "slug": "sun-city-hotel-abomey",
+    "name": "Sun City Hôtel",
+    "city": "Abomey",
+    "quartier": "",
+    "ratingLabel": "Confort",
+    "segment": "Confort / Affaires",
+    "address": "Quartier Adandokpodji, Abomey",
+    "phone": "+229 22 10 05 07",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/sun-city-hotel-abomey.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "bis-hotel-abomey",
+    "slug": "bis-hotel-abomey",
+    "name": "Bis Hôtel Abomey",
+    "city": "Abomey",
+    "quartier": "",
+    "ratingLabel": "Confort",
+    "segment": "Confort / Affaires",
+    "address": "Rue du Palais Royal, Abomey",
+    "phone": "+229 97 82 87 82",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/bis-hotel-abomey.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-guedevi-abomey",
+    "slug": "hotel-guedevi-abomey",
+    "name": "Hôtel Guédévi",
+    "city": "Abomey",
+    "quartier": "",
+    "ratingLabel": "Indépendant",
+    "segment": "Boutique / Indépendant",
+    "address": "Quartier Doguèmè / Route de Djidja, Abomey",
+    "phone": "+229 22 10 06 32",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-guedevi-abomey.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-bois-vert-abomey",
+    "slug": "hotel-bois-vert-abomey",
+    "name": "Hôtel Bois Vert",
+    "city": "Abomey",
+    "quartier": "",
+    "ratingLabel": "Charme",
+    "segment": "Boutique / Indépendant",
+    "address": "Quartier Gbècon-Hounli, Abomey",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-bois-vert-abomey.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "chez-monique-a-la-lune-abomey",
+    "slug": "chez-monique-a-la-lune-abomey",
+    "name": "Chez Monique – À La Lune",
+    "city": "Abomey",
+    "quartier": "",
+    "ratingLabel": "Éco / Familial",
+    "segment": "Écolodge / Nature",
+    "address": "Quartier Adandokpodji (teckeraie), Abomey",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/chez-monique-a-la-lune-abomey.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "jeco-hotel-dassa",
+    "slug": "jeco-hotel-dassa",
+    "name": "Jeco Hôtel Dassa",
+    "city": "Dassa-Zoumè",
+    "quartier": "",
+    "ratingLabel": "3★",
+    "segment": "Confort / Affaires",
+    "address": "Carrefour / Centre-ville, Dassa-Zoumè",
+    "phone": "+229 01 67 49 49 48",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.jecohotel.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/jeco-hotel-dassa.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "auberge-de-dassa-zoume",
+    "slug": "auberge-de-dassa-zoume",
+    "name": "Auberge de Dassa-Zoumè",
+    "city": "Dassa-Zoumè",
+    "quartier": "",
+    "ratingLabel": "Charme",
+    "segment": "Boutique / Indépendant",
+    "address": "Rond-point central, Dassa-Zoumè",
+    "phone": "+229 01 22 53 00 98",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/auberge-de-dassa-zoume.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "cpn-les-papillons-dassa",
+    "slug": "cpn-les-papillons-dassa",
+    "name": "CPN Les Papillons (Éco-ferme)",
+    "city": "Dassa-Zoumè",
+    "quartier": "",
+    "ratingLabel": "Écolodge",
+    "segment": "Écolodge / Nature",
+    "address": "Kamaté-Shakaloké, Dassa-Zoumè",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/cpn-les-papillons-dassa.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "la-boussole-des-bons-peres-dassa",
+    "slug": "la-boussole-des-bons-peres-dassa",
+    "name": "La Boussole des Bons Pères",
+    "city": "Dassa-Zoumè",
+    "quartier": "",
+    "ratingLabel": "Confort",
+    "segment": "Boutique / Indépendant",
+    "address": "Quartier Kpékouté, Dassa-Zoumè",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/la-boussole-des-bons-peres-dassa.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "arigbo-hotel-dassa",
+    "slug": "arigbo-hotel-dassa",
+    "name": "Arigbo Hôtel",
+    "city": "Dassa-Zoumè",
+    "quartier": "",
+    "ratingLabel": "Indépendant",
+    "segment": "Confort / Affaires",
+    "address": "Centre-ville, Dassa-Zoumè",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/arigbo-hotel-dassa.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-tata-somba-natitingou",
+    "slug": "hotel-tata-somba-natitingou",
+    "name": "Hôtel Tata Somba",
+    "city": "Natitingou",
+    "quartier": "",
+    "ratingLabel": "3★ / Historique",
+    "segment": "Confort / Affaires",
+    "address": "Quartier Tchirinmina (face CNSS), Natitingou",
+    "phone": "+229 63 03 27 27",
+    "whatsapp": "",
+    "email": "hoteltatasomba3@yahoo.fr",
+    "website": "https://www.routedestata.bj",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-tata-somba-natitingou.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-totora-natitingou",
+    "slug": "hotel-totora-natitingou",
+    "name": "Hôtel Totora",
+    "city": "Natitingou",
+    "quartier": "",
+    "ratingLabel": "Boutique / Colline",
+    "segment": "Boutique / Indépendant",
+    "address": "Colline de Natitingou, BP 449, Natitingou",
+    "phone": "+229 62 23 62 52",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.hoteltotora.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-totora-natitingou.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-kaba-natitingou",
+    "slug": "hotel-kaba-natitingou",
+    "name": "Hôtel Kaba",
+    "city": "Natitingou",
+    "quartier": "",
+    "ratingLabel": "Confort",
+    "segment": "Confort / Affaires",
+    "address": "RNIE 3 (après rond-point Kaba), Natitingou",
+    "phone": "+229 97 24 18 56",
+    "whatsapp": "",
+    "email": "hotelkaba@hotmail.fr",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-kaba-natitingou.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-kantaborifa-natitingou",
+    "slug": "hotel-kantaborifa-natitingou",
+    "name": "Hôtel Kantaborifa",
+    "city": "Natitingou",
+    "quartier": "",
+    "ratingLabel": "Indépendant",
+    "segment": "Confort / Affaires",
+    "address": "Quartier Kantaborifa (près SBEE / ANPE), Natitingou",
+    "phone": "+229 23 82 11 66",
+    "whatsapp": "",
+    "email": "kantaborifahotel@yahoo.fr",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-kantaborifa-natitingou.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "auberge-des-tanekas-natitingou",
+    "slug": "auberge-des-tanekas-natitingou",
+    "name": "Auberge des Tanekas (Hôtel Tanekas)",
+    "city": "Natitingou",
+    "quartier": "",
+    "ratingLabel": "Indépendant",
+    "segment": "Boutique / Indépendant",
+    "address": "Boulevard principal, Natitingou",
+    "phone": "+229 95 10 88 80",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/auberge-des-tanekas-natitingou.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-nanto-natitingou",
+    "slug": "hotel-nanto-natitingou",
+    "name": "Hôtel Nanto (ex-Hôtel Bourgogne)",
+    "city": "Natitingou",
+    "quartier": "",
+    "ratingLabel": "Charme / Colonial",
+    "segment": "Boutique / Indépendant",
+    "address": "Centre-ville, Natitingou",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-nanto-natitingou.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "villa-st-andre-grand-popo",
+    "slug": "villa-st-andre-grand-popo",
+    "name": "Villa st André",
+    "city": "Grand-Popo",
+    "quartier": "",
+    "ratingLabel": "Maison d'hôtes",
+    "segment": "Boutique / Indépendant",
+    "address": "Hounsoukoé, Grand-Popo",
+    "phone": "+229 01 97 26 65 79",
+    "whatsapp": "+22997266579",
+    "email": "",
+    "website": "",
+    "wtbUrl": "https://welcometobenin.com/fr/preparer-mon-sejour/hebergements/villa-st-andre",
+    "status": "reference",
+    "image": "./images/villa-st-andre-grand-popo.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "millenium-popo-beach-hotel",
+    "slug": "millenium-popo-beach-hotel",
+    "name": "Millenium Popo Beach Hotel",
+    "city": "Grand-Popo",
+    "quartier": "",
+    "ratingLabel": "4★",
+    "segment": "Bord de mer",
+    "address": "Route inter-États Cotonou-Lomé (RNIE 1), Grand-Popo",
+    "phone": "+229 01 68 60 11 11",
+    "whatsapp": "",
+    "email": "contact@mpbbenin.com",
+    "website": "https://mpb-hotel.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/millenium-popo-beach-hotel.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-awale-plage",
+    "slug": "hotel-awale-plage",
+    "name": "Hôtel Awalé Plage",
+    "city": "Grand-Popo",
+    "quartier": "",
+    "ratingLabel": "Village Vacances",
+    "segment": "Bord de mer",
+    "address": "Plage d'Ewe Condji, RNIE 1, Grand-Popo",
+    "phone": "+229 58 01 01 12",
+    "whatsapp": "",
+    "email": "awaleplage@yahoo.fr",
+    "website": "https://www.hotel-benin-awaleplage.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-awale-plage.jpg",
+    "imageVerified": true,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "auberge-de-grand-popo",
+    "slug": "auberge-de-grand-popo",
+    "name": "L'Auberge de Grand-Popo",
+    "city": "Grand-Popo",
+    "quartier": "",
+    "ratingLabel": "Charme",
+    "segment": "Bord de mer",
+    "address": "Quartier Gbékon (bout de la voie pavée, proche Bouche du Roy), Grand-Popo",
+    "phone": "+229 64 16 64 36",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/auberge-de-grand-popo.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "hotel-bel-azur-grand-popo",
+    "slug": "hotel-bel-azur-grand-popo",
+    "name": "Hôtel Bel Azur Grand-Popo",
+    "city": "Grand-Popo",
+    "quartier": "",
+    "ratingLabel": "3★",
+    "segment": "Bord de mer",
+    "address": "Quartier Nicouécodji, Grand-Popo",
+    "phone": "+229 64 43 13 13",
+    "whatsapp": "",
+    "email": "",
+    "website": "https://www.hotelbelazurbenin.com",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/hotel-bel-azur-grand-popo.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  },
+  {
+    "id": "coco-beach-grand-popo",
+    "slug": "coco-beach-grand-popo",
+    "name": "Coco Beach Grand-Popo (Chez Mathias)",
+    "city": "Grand-Popo",
+    "quartier": "",
+    "ratingLabel": "Éco / Plage",
+    "segment": "Bord de mer",
+    "address": "Plage de Grand-Popo",
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "website": "",
+    "wtbUrl": "",
+    "status": "a_contacter",
+    "image": "./images/coco-beach-grand-popo.jpg",
+    "imageVerified": false,
+    "contactPerson": "",
+    "contactedAt": "",
+    "notes": ""
+  }
+];
+
+    const COLUMNS = [
+      { key: "a_contacter", label: "À contacter" },
+      { key: "contacte", label: "Contacté" },
+      { key: "reference", label: "Référencé" },
+    ];
+
+    let state = {
+      hotels: [],
+      view: "kanban",
+      city: "",
+      search: "",
+      segment: "",
+      quartier: "",
+      missingPhotoOnly: false,
+      draggedId: null,
+      pendingCustomImage: null,
+    };
+
+    function normalizeHotel(h) {
+      return {
+        ...h,
+        city: h.city || "Cotonou",
+        quartier: h.quartier || "",
+      };
+    }
+
+    function cloneInitial() {
+      return INITIAL_HOTELS.map((h) => normalizeHotel(h));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          state.hotels = cloneInitial();
+          saveState();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          state.hotels = parsed.map(normalizeHotel);
+        } else {
+          state.hotels = cloneInitial();
+        }
+      } catch {
+        state.hotels = cloneInitial();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.hotels));
+      } catch {
+        showToast("Espace de stockage local saturé (pensez à exporter en JSON).");
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function todayIso() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function sanitizeUrl(url) {
+      if (!url) return "";
+      const s = String(url).trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      return "";
+    }
+
+    function toWhatsappDigits(rawWa, rawPhone) {
+      const pick = (rawWa || rawPhone || "").trim();
+      if (!pick) return "";
+      let digits = pick.replace(/\D+/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (digits.length === 8 || digits.length === 10) {
+        digits = "229" + digits;
+      }
+      return digits;
+    }
+
+    function buildWhatsappUrl(h) {
+      const digits = toWhatsappDigits(h.whatsapp, h.phone);
+      if (!digits) return "";
+      const cityLabel = h.city || "votre destination";
+      const text =
+        "Bonjour ! Je vous contacte de la part de Welcome to Bénin (welcometobenin.com), magazine-pays et annuaire touristique indépendant dédié au Bénin. Nous mettons en avant les meilleurs hébergements de " +
+        cityLabel +
+        " et souhaiterions référencer gratuitement « " +
+        h.name +
+        " ». Seriez-vous disponible pour valider vos coordonnées et vos photos ?";
+      return "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
+    }
+
+    function buildMapsUrl(h) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(h.name + " " + (h.city || "Cotonou") + " Benin");
+    }
+
+    function getDisplayImage(h) {
+      return h.customImage || h.image || FALLBACK_PLACEHOLDER;
+    }
+
+    function needsPhoto(h) {
+      return !h.imageVerified && !h.customImage;
+    }
+
+    function renderCityBar() {
+      const bar = document.getElementById("cityBar");
+      const allCities = [...new Set([...CITIES_ORDER, ...state.hotels.map((h) => h.city).filter(Boolean)])];
+      const total = state.hotels.length;
+      const pills = [
+        '<button type="button" class="city-pill' + (state.city === "" ? " active" : "") + '" data-city="">Toutes <span class="cnt">' + total + "</span></button>",
+        ...allCities.map((c) => {
+          const count = state.hotels.filter((h) => h.city === c).length;
+          return (
+            '<button type="button" class="city-pill' +
+            (state.city === c ? " active" : "") +
+            '" data-city="' +
+            escapeHtml(c) +
+            '">' +
+            escapeHtml(c) +
+            ' <span class="cnt">' +
+            count +
+            "</span></button>"
+          );
+        }),
+      ];
+      bar.innerHTML = pills.join("");
+    }
+
+    function populateFilters() {
+      const scope = state.city ? state.hotels.filter((h) => h.city === state.city) : state.hotels;
+
+      const segSel = document.getElementById("segmentFilter");
+      const curSeg = segSel.value;
+      const segments = [...new Set(state.hotels.map((h) => h.segment).filter(Boolean))].sort();
+      segSel.innerHTML = '<option value="">Tous les segments</option>' +
+        segments.map((s) => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + "</option>").join("");
+      segSel.value = segments.includes(curSeg) ? curSeg : "";
+      state.segment = segSel.value;
+
+      const qSel = document.getElementById("quartierFilter");
+      const curQ = qSel.value;
+      const quartiers = [...new Set(scope.map((h) => h.quartier).filter(Boolean))].sort();
+      if (quartiers.length > 0) {
+        qSel.classList.remove("hidden");
+        qSel.innerHTML = '<option value="">Tous les quartiers</option>' +
+          quartiers.map((q) => '<option value="' + escapeHtml(q) + '">' + escapeHtml(q) + "</option>").join("");
+        qSel.value = quartiers.includes(curQ) ? curQ : "";
+        state.quartier = qSel.value;
+      } else {
+        qSel.classList.add("hidden");
+        qSel.value = "";
+        state.quartier = "";
+      }
+
+      const citySel = document.getElementById("fCity");
+      const allCities = [...new Set([...CITIES_ORDER, ...state.hotels.map((h) => h.city).filter(Boolean)])];
+      citySel.innerHTML = allCities.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + "</option>").join("");
+    }
+
+    function filteredHotels() {
+      const q = state.search.trim().toLowerCase();
+      return state.hotels.filter((h) => {
+        if (state.city && h.city !== state.city) return false;
+        if (state.segment && h.segment !== state.segment) return false;
+        if (state.quartier && h.quartier !== state.quartier) return false;
+        if (state.missingPhotoOnly && !needsPhoto(h)) return false;
+        if (q) {
+          const hay = [h.name, h.city, h.quartier, h.address, h.segment, h.phone, h.email, h.notes, h.contactPerson]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderKpis() {
+      const scope = state.city ? state.hotels.filter((h) => h.city === state.city) : state.hotels;
+      const total = scope.length;
+      const aContacter = scope.filter((h) => h.status === "a_contacter").length;
+      const contacte = scope.filter((h) => h.status === "contacte").length;
+      const reference = scope.filter((h) => h.status === "reference").length;
+      const realPhotos = scope.filter((h) => !needsPhoto(h)).length;
+      const scopeLabel = state.city || "7 villes";
+
+      document.getElementById("kpiGrid").innerHTML = [
+        { label: "Total (" + escapeHtml(scopeLabel) + ")", value: total, sub: realPhotos + "/" + total + " photos réelles" },
+        { label: "À contacter", value: aContacter, sub: "Prospection à lancer" },
+        { label: "Contacté", value: contacte, sub: "Échanges en cours" },
+        { label: "Référencé", value: reference, sub: "Publiés sur WTB" },
+      ]
+        .map(
+          (k) =>
+            '<div class="kpi-card"><div class="kpi-label">' +
+            k.label +
+            '</div><div class="kpi-value">' +
+            k.value +
+            '<span class="kpi-sub">' +
+            escapeHtml(k.sub) +
+            "</span></div></div>",
+        )
+        .join("");
+
+      const pctRef = total ? Math.round((reference / total) * 100) : 0;
+      const pctContacted = total ? Math.round((contacte / total) * 100) : 0;
+      document.getElementById("barRef").style.width = pctRef + "%";
+      document.getElementById("barContacted").style.width = pctContacted + "%";
+      document.getElementById("progressSummary").textContent =
+        reference + " référencé(s) (" + pctRef + "%) · " + contacte + " contacté(s) · " + aContacter + " restant(s)";
+    }
+
+    function moveHotel(id, targetStatus) {
+      const h = state.hotels.find((x) => x.id === id);
+      if (!h || h.status === targetStatus) return;
+      h.status = targetStatus;
+      if ((targetStatus === "contacte" || targetStatus === "reference") && !h.contactedAt) {
+        h.contactedAt = todayIso();
+      }
+      saveState();
+      renderAll();
+      const label = COLUMNS.find((c) => c.key === targetStatus)?.label || targetStatus;
+      showToast(h.name + " → " + label);
+    }
+
+    function renderCardHtml(h, mode) {
+      const waUrl = buildWhatsappUrl(h);
+      const siteUrl = sanitizeUrl(h.website);
+      const wtbUrl = sanitizeUrl(h.wtbUrl);
+      const mapsUrl = buildMapsUrl(h);
+      const colIdx = COLUMNS.findIndex((c) => c.key === h.status);
+      const prevStatus = colIdx > 0 ? COLUMNS[colIdx - 1].key : "";
+      const nextStatus = colIdx < COLUMNS.length - 1 ? COLUMNS[colIdx + 1].key : "";
+      const statusLabel = COLUMNS[colIdx]?.label || h.status;
+
+      return (
+        '<article class="hotel-card" draggable="' +
+        (mode === "kanban" ? "true" : "false") +
+        '" data-id="' +
+        escapeHtml(h.id) +
+        '">' +
+        '<div class="card-media" data-action="edit" data-id="' +
+        escapeHtml(h.id) +
+        '">' +
+        '<img src="' +
+        escapeHtml(getDisplayImage(h)) +
+        '" alt="' +
+        escapeHtml(h.name) +
+        '" loading="lazy" onerror="this.src=FALLBACK_PLACEHOLDER" />' +
+        '<div class="media-scrim"></div>' +
+        (h.ratingLabel ? '<span class="badge-tl">' + escapeHtml(h.ratingLabel) + "</span>" : "") +
+        (wtbUrl
+          ? '<span class="badge-tr badge-wtb">Déjà en ligne</span>'
+          : needsPhoto(h)
+            ? '<span class="badge-tr badge-photo-missing" title="Cliquer pour ajouter une photo">Photo à ajouter</span>'
+            : "") +
+        '<span class="badge-city-bl">' + escapeHtml(h.city || "Cotonou") + "</span>" +
+        (mode === "grid" ? '<span class="badge-status-br">' + escapeHtml(statusLabel) + "</span>" : "") +
+        "</div>" +
+        '<div class="card-body">' +
+        '<div class="card-title-row"><h3 class="card-title" data-action="edit" data-id="' +
+        escapeHtml(h.id) +
+        '">' +
+        escapeHtml(h.name) +
+        "</h3></div>" +
+        '<div class="meta-line"><span class="city-chip">' +
+        escapeHtml(h.city || "Cotonou") +
+        '</span><span class="segment-pill">' +
+        escapeHtml(h.segment || "Hôtel") +
+        "</span>" +
+        (h.quartier ? "<span>" + escapeHtml(h.quartier) + "</span>" : "") +
+        "</div>" +
+        (h.address ? '<div class="address-line">' + escapeHtml(h.address) + "</div>" : "") +
+        (h.phone || h.email
+          ? '<div class="contact-line">' +
+            escapeHtml([h.phone, h.email].filter(Boolean).join(" · ")) +
+            "</div>"
+          : "") +
+        (h.contactedAt ? '<div class="contacted-badge">Contacté le ' + escapeHtml(h.contactedAt) + "</div>" : "") +
+        (h.notes ? '<div class="note-snippet">' + escapeHtml(h.notes) + "</div>" : "") +
+        '<div class="quick-pills">' +
+        (waUrl
+          ? '<a class="pill-link pill-wa" href="' + escapeHtml(waUrl) + '" target="_blank" rel="noopener">WhatsApp</a>'
+          : "") +
+        (h.phone
+          ? '<a class="pill-link" href="tel:' + escapeHtml(h.phone.replace(/\s+/g, "")) + '">Tél</a>'
+          : "") +
+        (siteUrl
+          ? '<a class="pill-link" href="' + escapeHtml(siteUrl) + '" target="_blank" rel="noopener">Site</a>'
+          : "") +
+        '<a class="pill-link" href="' + escapeHtml(mapsUrl) + '" target="_blank" rel="noopener">Maps</a>' +
+        (wtbUrl
+          ? '<a class="pill-link pill-wtb" href="' + escapeHtml(wtbUrl) + '" target="_blank" rel="noopener">Fiche WTB</a>'
+          : "") +
+        "</div>" +
+        '<div class="card-footer">' +
+        '<div class="move-group">' +
+        '<button type="button" class="mini-btn" data-action="move" data-id="' +
+        escapeHtml(h.id) +
+        '" data-target="' +
+        prevStatus +
+        '" ' +
+        (prevStatus ? "" : "disabled") +
+        ' title="Étape précédente">←</button>' +
+        '<select class="status-select" data-action="select-status" data-id="' +
+        escapeHtml(h.id) +
+        '">' +
+        COLUMNS.map(
+          (c) =>
+            '<option value="' +
+            c.key +
+            '"' +
+            (c.key === h.status ? " selected" : "") +
+            ">" +
+            c.label +
+            "</option>",
+        ).join("") +
+        "</select>" +
+        '<button type="button" class="mini-btn" data-action="move" data-id="' +
+        escapeHtml(h.id) +
+        '" data-target="' +
+        nextStatus +
+        '" ' +
+        (nextStatus ? "" : "disabled") +
+        ' title="Étape suivante">→</button>' +
+        "</div>" +
+        '<button type="button" class="mini-btn" data-action="edit" data-id="' +
+        escapeHtml(h.id) +
+        '">Éditer / Photo</button>' +
+        "</div>" +
+        "</div>" +
+        "</article>"
+      );
+    }
+
+    function renderBoard() {
+      const board = document.getElementById("boardContainer");
+      const grid = document.getElementById("gridContainer");
+      const items = filteredHotels();
+
+      if (state.view === "kanban") {
+        board.classList.remove("hidden");
+        grid.classList.add("hidden");
+        board.innerHTML = COLUMNS.map((col) => {
+          const colItems = items.filter((h) => h.status === col.key);
+          return (
+            '<section class="kanban-col" data-col="' +
+            col.key +
+            '">' +
+            '<div class="col-head">' +
+            '<div class="col-title-wrap"><span class="col-dot dot-' +
+            col.key +
+            '"></span><span>' +
+            col.label +
+            '</span></div><span class="col-count">' +
+            colItems.length +
+            "</span></div>" +
+            '<div class="cards-stack">' +
+            (colItems.length
+              ? colItems.map((h) => renderCardHtml(h, "kanban")).join("")
+              : '<div class="empty-col">Aucun hôtel dans cette colonne.</div>') +
+            "</div></section>"
+          );
+        }).join("");
+        wireDragAndDrop();
+      } else {
+        board.classList.add("hidden");
+        grid.classList.remove("hidden");
+        grid.innerHTML = items.length
+          ? items.map((h) => renderCardHtml(h, "grid")).join("")
+          : '<div class="empty-col" style="grid-column:1/-1;">Aucun hôtel ne correspond aux filtres.</div>';
+      }
+    }
+
+    function wireDragAndDrop() {
+      document.querySelectorAll(".hotel-card[draggable='true']").forEach((card) => {
+        card.addEventListener("dragstart", (e) => {
+          state.draggedId = card.dataset.id;
+          card.classList.add("dragging");
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", state.draggedId);
+          }
+        });
+        card.addEventListener("dragend", () => {
+          card.classList.remove("dragging");
+          document.querySelectorAll(".kanban-col.drag-over").forEach((c) => c.classList.remove("drag-over"));
+          state.draggedId = null;
+        });
+      });
+
+      document.querySelectorAll(".kanban-col").forEach((col) => {
+        col.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          col.classList.add("drag-over");
+        });
+        col.addEventListener("dragleave", (e) => {
+          if (!col.contains(e.relatedTarget)) col.classList.remove("drag-over");
+        });
+        col.addEventListener("drop", (e) => {
+          e.preventDefault();
+          col.classList.remove("drag-over");
+          const id = state.draggedId || (e.dataTransfer && e.dataTransfer.getData("text/plain"));
+          if (id && col.dataset.col) moveHotel(id, col.dataset.col);
+        });
+      });
+    }
+
+    function renderAll() {
+      populateFilters();
+      renderCityBar();
+      renderKpis();
+      renderBoard();
+    }
+
+    // Modal handling
+    function openModal(id) {
+      const h = id ? state.hotels.find((x) => x.id === id) : null;
+      state.pendingCustomImage = h?.customImage || null;
+
+      document.getElementById("fId").value = h ? h.id : "";
+      document.getElementById("modalTitle").textContent = h ? h.name : "Ajouter un hôtel";
+      document.getElementById("fName").value = h?.name || "";
+      document.getElementById("fCity").value = h?.city || state.city || CITIES_ORDER[0];
+      document.getElementById("fStatus").value = h?.status || "a_contacter";
+      document.getElementById("fRatingLabel").value = h?.ratingLabel || "";
+      document.getElementById("fSegment").value = h?.segment || "Boutique / Indépendant";
+      document.getElementById("fQuartier").value = h?.quartier || "";
+      document.getElementById("fAddress").value = h?.address || "";
+      document.getElementById("fPhone").value = h?.phone || "";
+      document.getElementById("fWhatsapp").value = h?.whatsapp || "";
+      document.getElementById("fEmail").value = h?.email || "";
+      document.getElementById("fWebsite").value = h?.website || "";
+      document.getElementById("fContactPerson").value = h?.contactPerson || "";
+      document.getElementById("fContactedAt").value = h?.contactedAt || "";
+      document.getElementById("fWtbUrl").value = h?.wtbUrl || "";
+      document.getElementById("fNotes").value = h?.notes || "";
+
+      const preview = document.getElementById("fPhotoPreview");
+      preview.src = h ? getDisplayImage(h) : FALLBACK_PLACEHOLDER;
+      updatePhotoModalLabel(h);
+
+      document.getElementById("btnDeleteHotel").classList.toggle("hidden", !h);
+      document.getElementById("modalBackdrop").classList.add("open");
+      document.getElementById("modalBackdrop").setAttribute("aria-hidden", "false");
+    }
+
+    function updatePhotoModalLabel(h) {
+      const lbl = document.getElementById("fPhotoStatusLabel");
+      const clearBtn = document.getElementById("fPhotoClearCustom");
+      if (state.pendingCustomImage) {
+        lbl.textContent = "Photo personnalisée (enregistrée localement)";
+        clearBtn.classList.remove("hidden");
+      } else if (h && h.imageVerified) {
+        lbl.textContent = "Photo vérifiée (" + (h.image || "") + ")";
+        clearBtn.classList.add("hidden");
+      } else {
+        lbl.textContent = "Image générique provisoire — ajoutez la vraie photo de l'hôtel";
+        clearBtn.classList.add("hidden");
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      document.getElementById("modalBackdrop").setAttribute("aria-hidden", "true");
+      document.getElementById("fPhotoInput").value = "";
+    }
+
+    function resizeImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const maxW = 800;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function slugify(str) {
+      return String(str || "hotel")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    // Event listeners
+    document.getElementById("cityBar").addEventListener("click", (e) => {
+      const pill = e.target.closest(".city-pill");
+      if (!pill) return;
+      state.city = pill.dataset.city || "";
+      renderAll();
+    });
+
+    document.addEventListener("click", (e) => {
+      const actionEl = e.target.closest("[data-action]");
+      if (!actionEl) return;
+      const action = actionEl.dataset.action;
+      const id = actionEl.dataset.id;
+      if (action === "edit" && id) openModal(id);
+      if (action === "move" && id && actionEl.dataset.target) moveHotel(id, actionEl.dataset.target);
+    });
+
+    document.addEventListener("change", (e) => {
+      const sel = e.target.closest("[data-action='select-status']");
+      if (sel) moveHotel(sel.dataset.id, sel.value);
+    });
+
+    document.querySelectorAll(".view-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".view-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        state.view = tab.dataset.view;
+        renderBoard();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderBoard();
+    });
+    document.getElementById("segmentFilter").addEventListener("change", (e) => {
+      state.segment = e.target.value;
+      renderBoard();
+    });
+    document.getElementById("quartierFilter").addEventListener("change", (e) => {
+      state.quartier = e.target.value;
+      renderBoard();
+    });
+    document.getElementById("missingPhotoOnly").addEventListener("change", (e) => {
+      state.missingPhotoOnly = e.target.checked;
+      renderBoard();
+    });
+
+    document.getElementById("btnAdd").addEventListener("click", () => openModal(null));
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("btnCancelModal").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    document.getElementById("fPhotoInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await resizeImageToDataUrl(file);
+        state.pendingCustomImage = dataUrl;
+        document.getElementById("fPhotoPreview").src = dataUrl;
+        const id = document.getElementById("fId").value;
+        updatePhotoModalLabel(state.hotels.find((x) => x.id === id));
+      } catch {
+        showToast("Impossible de lire cette image.");
+      }
+    });
+
+    document.getElementById("fPhotoClearCustom").addEventListener("click", () => {
+      state.pendingCustomImage = null;
+      const id = document.getElementById("fId").value;
+      const h = state.hotels.find((x) => x.id === id);
+      document.getElementById("fPhotoPreview").src = h?.image || FALLBACK_PLACEHOLDER;
+      updatePhotoModalLabel(h);
+    });
+
+    document.getElementById("hotelForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("fId").value;
+      const nextStatus = document.getElementById("fStatus").value;
+      let contactedAt = document.getElementById("fContactedAt").value;
+      if ((nextStatus === "contacte" || nextStatus === "reference") && !contactedAt) {
+        contactedAt = todayIso();
+      }
+
+      const payload = {
+        name: document.getElementById("fName").value.trim(),
+        city: document.getElementById("fCity").value,
+        status: nextStatus,
+        ratingLabel: document.getElementById("fRatingLabel").value.trim(),
+        segment: document.getElementById("fSegment").value,
+        quartier: document.getElementById("fQuartier").value.trim(),
+        address: document.getElementById("fAddress").value.trim(),
+        phone: document.getElementById("fPhone").value.trim(),
+        whatsapp: document.getElementById("fWhatsapp").value.trim(),
+        email: document.getElementById("fEmail").value.trim(),
+        website: document.getElementById("fWebsite").value.trim(),
+        contactPerson: document.getElementById("fContactPerson").value.trim(),
+        contactedAt,
+        wtbUrl: document.getElementById("fWtbUrl").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+      };
+
+      if (!payload.name) return;
+
+      if (id) {
+        const idx = state.hotels.findIndex((x) => x.id === id);
+        if (idx !== -1) {
+          const updated = { ...state.hotels[idx], ...payload };
+          if (state.pendingCustomImage) {
+            updated.customImage = state.pendingCustomImage;
+          } else {
+            delete updated.customImage;
+          }
+          state.hotels[idx] = updated;
+        }
+      } else {
+        const slug = slugify(payload.name) + "-" + Date.now().toString(36).slice(-4);
+        const created = {
+          id: slug,
+          slug,
+          image: "",
+          imageVerified: false,
+          ...payload,
+        };
+        if (state.pendingCustomImage) {
+          created.customImage = state.pendingCustomImage;
+        }
+        state.hotels.unshift(created);
+      }
+
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Fiche enregistrée.");
+    });
+
+    document.getElementById("btnDeleteHotel").addEventListener("click", () => {
+      const id = document.getElementById("fId").value;
+      const h = state.hotels.find((x) => x.id === id);
+      if (!h) return;
+      if (!confirm("Supprimer « " + h.name + " » de votre tableau ?")) return;
+      state.hotels = state.hotels.filter((x) => x.id !== id);
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Hôtel supprimé.");
+    });
+
+    function downloadBlob(content, mime, filename) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      downloadBlob(
+        JSON.stringify(state.hotels, null, 2),
+        "application/json;charset=utf-8",
+        "hotels-benin-export-" + todayIso() + ".json",
+      );
+      showToast("Export JSON téléchargé.");
+    });
+
+    document.getElementById("btnImportJson").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const arr = JSON.parse(String(reader.result));
+          if (!Array.isArray(arr) || !arr.every((x) => x && typeof x.name === "string" && typeof x.status === "string")) {
+            throw new Error("Format invalide");
+          }
+          state.hotels = arr.map(normalizeHotel);
+          saveState();
+          renderAll();
+          showToast(arr.length + " hôtels importés.");
+        } catch {
+          showToast("Fichier JSON invalide.");
+        } finally {
+          e.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const cols = ["city", "quartier", "name", "status", "ratingLabel", "segment", "address", "phone", "whatsapp", "email", "website", "wtbUrl", "contactPerson", "contactedAt", "notes", "image", "imageVerified"];
+      const csvCell = (val) => '"' + String(val ?? "").replace(/"/g, '""') + '"';
+      const lines = [
+        cols.join(";"),
+        ...state.hotels.map((h) => cols.map((c) => csvCell(h[c])).join(";")),
+      ];
+      downloadBlob("\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8", "hotels-benin-" + todayIso() + ".csv");
+      showToast("Export CSV téléchargé.");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Réinitialiser tout le tableau aux 66 hôtels initiaux ? Vos modifications locales seront perdues.")) return;
+      state.hotels = cloneInitial();
+      saveState();
+      renderAll();
+      showToast("Tableau réinitialisé.");
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
